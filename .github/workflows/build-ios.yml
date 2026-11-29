@@ -21,6 +21,9 @@ jobs:
         with:
           xcode-version: '26.0'
 
+      - name: Download iOS platform
+        run: xcodebuild -downloadPlatform iOS
+
       - name: Install MAUI iOS workload
         run: dotnet workload install maui-ios
 
