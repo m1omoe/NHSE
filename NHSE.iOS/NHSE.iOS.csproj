@@ -36,6 +36,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- .NET 10 MAUI 需显式引用（首跑日志 warning MA002 的要求） -->
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- 只引 Core：NHSE.Villagers 的 csproj 引用 System.Drawing.Common + System.Resources.Extensions
          并走 ResX ResourceManager，在 iOS 上有平台风险（详见 DESIGN.md）。
          村民模板 .bin 改为在此直接以嵌入资源链接，运行时由 VillagerTemplateStore 读取，
