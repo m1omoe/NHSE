@@ -16,6 +16,11 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Select Xcode 26.0
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.0'
+
       - name: Install MAUI iOS workload
         run: dotnet workload install maui-ios
 
