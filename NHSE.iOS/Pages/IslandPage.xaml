@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NHSE.iOS.Pages.IslandPage"
+             Title="岛屿设置">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="机场颜色" />
+            <Picker x:Name="PickAirport" />
+            <Label Text="原生水果（岛果）" />
+            <Picker x:Name="PickFruit" />
+            <Label Text="姐妹水果" />
+            <Picker x:Name="PickSisterFruit" />
+            <Label Text="原生花" />
+            <Picker x:Name="PickFlower" />
+            <Label Text="姐妹花" />
+            <Picker x:Name="PickSisterFlower" />
+            <Button Text="应用（返回后在主页保存）" Clicked="OnApplyClicked" />
+            <Label Text="字段来源：MainSave.AirportThemeColor / SpecialtyFruit / SisterFruit / SpecialtyFlower / SisterFlower（Core 已封装偏移，见 DESIGN.md）。" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NHSE.iOS.Pages.UnlockPage"
+             Title="DIY / 图鉴解锁">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Button Text="解锁全部 DIY 配方" Clicked="OnGiveAllRecipesClicked" />
+            <Label Text="经 Personal.GetRecipeBook().GiveAll(RecipeList.Recipes) 实现；上游会自动跳过桥梁/露营地施工包两个特殊配方。" FontSize="12" />
+            <Button Text="图鉴（收集记录）全部点亮" Clicked="OnGiveAllCollectClicked" />
+            <Label Text="按 WinForms ItemReceivedEditor 的 GiveEverything 口径：遍历物品表，跳过空名与 GameLists.NoCheckReceived，置位 ItemCollectBit。不含改造（Remake）变体位，见 DESIGN.md。" FontSize="12" />
+            <Button Text="博物馆全捐赠（未实现）" IsEnabled="False" />
+            <Label Text="占位：Museum 结构已确认（MainSave.Museum），但 WinForms 的捐赠口径含日期/捐赠者写入细节，MVP 未核实前不启用，见 DESIGN.md。" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

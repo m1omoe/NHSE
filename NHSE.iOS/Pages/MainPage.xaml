@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NHSE.iOS.Pages.MainPage"
+             Title="NHSE 动森修改器">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="NHSE for iOS（MVP）" FontSize="22" FontAttributes="Bold" />
+            <Label Text="选择包含 main.dat 的存档文件夹（例如 S2Arm 导出的 SaveData）。只处理你自己的存档；保存前会自动整夹备份。" FontSize="13" />
+            <Button x:Name="BtnPick" Text="选择存档文件夹" Clicked="OnPickClicked" />
+            <Label x:Name="LblStatus" Text="尚未加载存档" FontSize="13" />
+            <Label x:Name="LblIsland" FontSize="16" FontAttributes="Bold" />
+            <Label x:Name="LblDetail" FontSize="13" />
+            <Button x:Name="BtnWallet" Text="铃钱 / 里程" Clicked="OnWalletClicked" IsEnabled="False" />
+            <Button x:Name="BtnPocket" Text="口袋物品（40 格）" Clicked="OnPocketClicked" IsEnabled="False" />
+            <Button x:Name="BtnChest" Text="仓库物品" Clicked="OnChestClicked" IsEnabled="False" />
+            <Button x:Name="BtnUnlock" Text="DIY / 图鉴解锁" Clicked="OnUnlockClicked" IsEnabled="False" />
+            <Button x:Name="BtnVillagers" Text="村民" Clicked="OnVillagersClicked" IsEnabled="False" />
+            <Button x:Name="BtnIsland" Text="岛屿（机场 / 岛果 / 岛花）" Clicked="OnIslandClicked" IsEnabled="False" />
+            <Button x:Name="BtnSave" Text="保存（先自动备份）" Clicked="OnSaveClicked" IsEnabled="False" />
+            <Label x:Name="LblBackup" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

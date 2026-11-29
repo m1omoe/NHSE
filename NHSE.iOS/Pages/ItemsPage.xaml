@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NHSE.iOS.Pages.ItemsPage">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="8">
+        <SearchBar x:Name="Search" Grid.Row="0" Placeholder="按物品名搜索（如：金矿石）" TextChanged="OnSearchChanged" />
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <Button Text="只看非空" Clicked="OnToggleNonEmptyClicked" />
+            <Button Text="新增到首个空格" Clicked="OnAddClicked" />
+        </HorizontalStackLayout>
+        <CollectionView x:Name="List" Grid.Row="2" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding Display}" Padding="6,10" FontSize="14" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

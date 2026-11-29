@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-ios</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NHSE.iOS</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <ApplicationTitle>NHSE 动森修改器</ApplicationTitle>
+    <ApplicationId>com.m1omoe.nhse</ApplicationId>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- 未签名 IPA：关掉签名，产物由用户自签（与 Captae / PixelShelf 既往流程一致） -->
+    <CodesignKey></CodesignKey>
+    <CodesignProvision></CodesignProvision>
+    <CodesignEntitlements></CodesignEntitlements>
+    <EnableCodeSigning>false</EnableCodeSigning>
+    <CreatePackage>true</CreatePackage>
+    <BuildIpa>true</BuildIpa>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#2E7D32" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#2E7D32" BaseSize="128,128" />
+    <MauiImage Include="Resources\Images\*" />
+    <MauiFont Include="Resources\Fonts\*" />
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 只引 Core：NHSE.Villagers 的 csproj 引用 System.Drawing.Common + System.Resources.Extensions
+         并走 ResX ResourceManager，在 iOS 上有平台风险（详见 DESIGN.md）。
+         村民模板 .bin 改为在此直接以嵌入资源链接，运行时由 VillagerTemplateStore 读取，
+         等价于 NHSE.Villagers.VillagerResources.GetVillager 的数据来源。 -->
+    <ProjectReference Include="..\NHSE.Core\NHSE.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\NHSE.Villagers\Resources\Villagers\*.bin" LogicalName="VillagerDb.%(Filename)%(Extension)" Link="VillagerDb\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\NHSE.Villagers\Resources\Houses\*.bin" LogicalName="VillagerDb.%(Filename)%(Extension)" Link="VillagerDb\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

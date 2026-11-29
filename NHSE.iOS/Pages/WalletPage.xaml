@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NHSE.iOS.Pages.WalletPage"
+             Title="铃钱 / 里程">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="钱包铃钱" />
+            <Entry x:Name="EntWallet" Keyboard="Numeric" />
+            <Label Text="银行铃钱" />
+            <Entry x:Name="EntBank" Keyboard="Numeric" />
+            <Label Text="里程（当前）" />
+            <Entry x:Name="EntMiles" Keyboard="Numeric" />
+            <Label Text="里程（累计获得）" />
+            <Entry x:Name="EntTotalMiles" Keyboard="Numeric" />
+            <Button Text="应用（返回后在主页保存）" Clicked="OnApplyClicked" />
+            <Label x:Name="LblNote" FontSize="12" Text="数值经 Core 的 EncryptedInt32 读写，校验自动处理；上限按 uint 处理，请勿填负数。" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

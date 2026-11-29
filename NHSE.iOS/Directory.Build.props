@@ -1,0 +1,11 @@
+<Project>
+  <!-- 本文件遮蔽仓库根 Directory.Build.props：根文件给所有工程写死 TargetFramework=net10.0，
+       会与 MAUI 工程的 TargetFrameworks(net10.0-ios) 冲突。MSBuild 只取最近一层
+       Directory.Build.props，故此处只保留语言/可空设置，不写 TargetFramework。 -->
+  <PropertyGroup>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <Product>NHSE.iOS</Product>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
