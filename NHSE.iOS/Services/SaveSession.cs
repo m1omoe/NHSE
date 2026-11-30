@@ -12,6 +12,8 @@ public sealed class SaveSession
 {
     public HorizonSave? Save { get; private set; }
     public string? SourceFolder { get; private set; }
+    /// <summary>选择器返回的 security-scoped URL；保存回拷时要靠它重新开作用域。</summary>
+    public Foundation.NSUrl? SourceUrl { get; private set; }
     public string? WorkingFolder { get; private set; }
     public Player? CurrentPlayer { get; set; }
     public bool IsLoaded => Save is not null;
@@ -19,12 +21,14 @@ public sealed class SaveSession
 
     private static string RootDir => FileSystem.AppDataDirectory;
 
-    public async Task LoadFromFolderAsync(string sourceFolder)
+    public async Task LoadFromFolderAsync(string sourceFolder, Foundation.NSUrl? sourceUrl = null)
     {
         SourceFolder = sourceFolder;
+        SourceUrl = sourceUrl;
         WorkingFolder = Path.Combine(RootDir, "working");
         if (Directory.Exists(WorkingFolder))
             Directory.Delete(WorkingFolder, recursive: true);
+        using var access = SecurityScope.Begin(sourceUrl);
         await Task.Run(() => CopyFolder(sourceFolder, WorkingFolder));
 
         var sav = await Task.Run(() => HorizonSave.FromFolder(WorkingFolder));
@@ -41,6 +45,7 @@ public sealed class SaveSession
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         var backup = Path.Combine(RootDir, "backups", stamp);
         LastBackupFolder = backup;
+        using var access = SecurityScope.Begin(SourceUrl);
         await Task.Run(() =>
         {
             CopyFolder(SourceFolder, backup);          // 备份的是用户原档（未改状态）

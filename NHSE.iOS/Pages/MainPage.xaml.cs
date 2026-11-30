@@ -1,4 +1,3 @@
-using CommunityToolkit.Maui.Storage;
 using NHSE.Core;
 
 namespace NHSE.iOS.Pages;
@@ -22,11 +21,12 @@ public partial class MainPage : ContentPage
     {
         try
         {
-            var result = await FolderPicker.Default.PickAsync(CancellationToken.None);
-            if (!result.IsSuccessful || result.Folder is null)
-                return;
+            var url = await IosFolderPicker.PickFolderAsync();
+            if (url?.Path is null)
+                return; // 用户取消
 
-            var folder = result.Folder.Path;
+            var folder = url.Path;
+            using var scope = SecurityScope.Begin(url);
             if (!File.Exists(Path.Combine(folder, "main.dat")))
             {
                 await DisplayAlertAsync("提示", "所选文件夹里没有 main.dat，请选择存档根文件夹（内含 main.dat / mainHeader.dat / Villager0 等）。", "好");
@@ -34,8 +34,7 @@ public partial class MainPage : ContentPage
             }
 
             LblStatus.Text = "正在加载…";
-            using var scope = SecurityScope.Begin(folder);
-            await _session.LoadFromFolderAsync(folder);
+            await _session.LoadFromFolderAsync(folder, url);
             RefreshInfo();
         }
         catch (Exception ex)
@@ -91,6 +90,36 @@ public partial class MainPage : ContentPage
 
     private async void OnIslandClicked(object? sender, EventArgs e)
         => await Navigation.PushAsync(new IslandPage(_session));
+
+    private async void OnPickFileClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            var url = await IosFolderPicker.PickFileAsync();
+            if (url?.Path is null)
+                return; // 用户取消
+
+            var folder = Path.GetDirectoryName(url.Path);
+            if (folder is null)
+                return;
+
+            using var scope = SecurityScope.Begin(url);
+            if (!File.Exists(Path.Combine(folder, "main.dat")))
+            {
+                await DisplayAlertAsync("提示", "请选择存档文件夹里的 main.dat 文件。", "好");
+                return;
+            }
+
+            LblStatus.Text = "正在加载…";
+            await _session.LoadFromFolderAsync(folder, url);
+            RefreshInfo();
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("加载失败", ex.Message, "好");
+            LblStatus.Text = "加载失败";
+        }
+    }
 
     private async void OnSaveClicked(object? sender, EventArgs e)
     {

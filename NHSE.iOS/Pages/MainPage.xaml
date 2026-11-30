@@ -8,6 +8,8 @@
             <Label Text="NHSE for iOS（MVP）" FontSize="22" FontAttributes="Bold" />
             <Label Text="选择包含 main.dat 的存档文件夹（例如 S2Arm 导出的 SaveData）。只处理你自己的存档；保存前会自动整夹备份。" FontSize="13" />
             <Button x:Name="BtnPick" Text="选择存档文件夹" Clicked="OnPickClicked" />
+            <Label Text="用法：在选择器里点进存档文件夹，再点右上角「打开」即选中它。存档一般在「浏览 → 我的 iPhone → S2Arm」下面。" FontSize="12" />
+            <Button x:Name="BtnPickFile" Text="改选 main.dat 文件（兜底）" Clicked="OnPickFileClicked" />
             <Label x:Name="LblStatus" Text="尚未加载存档" FontSize="13" />
             <Label x:Name="LblIsland" FontSize="16" FontAttributes="Bold" />
             <Label x:Name="LblDetail" FontSize="13" />

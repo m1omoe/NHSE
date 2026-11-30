@@ -8,6 +8,26 @@ namespace NHSE.iOS;
 /// </summary>
 public static class SecurityScope
 {
+    /// <summary>直接对已选中的 NSUrl 开作用域（文档选择器返回的 URL 才是带授权的那个）。</summary>
+    public static IDisposable Begin(Foundation.NSUrl? url)
+    {
+#if IOS
+        if (url is null)
+            return new Scope(null);
+        try
+        {
+            var ok = url.StartAccessingSecurityScopedResource();
+            return new Scope(ok ? url : null);
+        }
+        catch
+        {
+            return new Scope(null);
+        }
+#else
+        return new Scope(null);
+#endif
+    }
+
     public static IDisposable Begin(string path)
     {
 #if IOS
