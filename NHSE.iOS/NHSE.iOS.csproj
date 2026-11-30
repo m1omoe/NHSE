@@ -38,6 +38,8 @@
   <ItemGroup>
     <!-- .NET 10 MAUI 需显式引用（首跑日志 warning MA002 的要求） -->
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+    <!-- FolderPicker 在 CommunityToolkit.Maui（不在 MAUI 内置 Essentials 里）；16.0.0 对应 net10.0 / Controls >= 10.0.90 -->
+    <PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
   </ItemGroup>
 
   <ItemGroup>
