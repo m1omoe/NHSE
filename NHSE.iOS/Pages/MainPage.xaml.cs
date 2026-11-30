@@ -17,6 +17,16 @@ public partial class MainPage : ContentPage
     {
     }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (_session.IsLoaded)
+            RefreshInfo();
+    }
+
+    private async void OnDocsClicked(object? sender, EventArgs e)
+        => await Navigation.PushAsync(new FolderListPage(_session));
+
     private async void OnPickClicked(object? sender, EventArgs e)
     {
         try
